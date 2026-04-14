@@ -172,7 +172,7 @@ def generate_invoice_1() -> tuple[bytes, dict]:
                 ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
                 ("ALIGN", (1, 0), (-1, -1), "RIGHT"),
                 # Body grid
-                ("GRID", (0, 0), (-1, len(items)), colors.grey),
+                ("GRID", (0, 0), (-1, len(items)), 0.5, colors.grey),
                 (
                     "ROWBACKGROUNDS",
                     (0, 1),
@@ -278,7 +278,7 @@ def generate_invoice_2() -> tuple[bytes, dict]:
                 ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
                 ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
                 ("ALIGN", (1, 0), (-1, -1), "RIGHT"),
-                ("GRID", (0, 0), (-1, len(items)), colors.lightgrey),
+                ("GRID", (0, 0), (-1, len(items)), 0.5, colors.lightgrey),
                 ("FONTNAME", (2, -1), (-1, -1), "Helvetica-Bold"),
                 ("FONTSIZE", (2, -1), (-1, -1), 12),
                 ("LINEABOVE", (2, -1), (-1, -1), 1, colors.grey),
