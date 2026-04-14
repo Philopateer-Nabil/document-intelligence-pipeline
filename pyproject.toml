@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "doc-intelligence"
+version = "0.1.0"
+description = "Extract structured data from messy documents using OCR and layout-aware models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "pytesseract>=0.3.10",
+    "opencv-python-headless>=4.8.0",
+    "Pillow>=10.0.0",
+    "pdf2image>=1.16.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "pyyaml>=6.0",
+    "structlog>=23.1.0",
+    "numpy>=1.24.0",
+    "fastapi>=0.100.0",
+    "uvicorn[standard]>=0.23.0",
+    "python-multipart>=0.0.6",
+    "click>=8.1.0",
+    "aiofiles>=23.1.0",
+]
+
+[project.optional-dependencies]
+ml = [
+    "transformers>=4.30.0",
+    "torch>=2.0.0",
+]
+eval = [
+    "reportlab>=4.0.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "httpx>=0.24.0",
+    "ruff>=0.1.0",
+]
+all = [
+    "doc-intelligence[ml,eval,dev]",
+]
+
+[project.scripts]
+doc-intelligence = "doc_intelligence.cli.commands:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/doc_intelligence"]
+
+[tool.ruff]
+src = ["src", "tests"]
+line-length = 99
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
+ignore = [
+    "B008",   # FastAPI File/Form in defaults is standard pattern
+    "SIM105", # contextlib.suppress reduces readability
+    "SIM108", # ternary operator preference — keep if/else for clarity
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

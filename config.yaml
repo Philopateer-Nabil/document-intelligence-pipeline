@@ -1,0 +1,50 @@
+preprocessing:
+  deskew: true
+  denoise: true
+  binarize: true
+  enhance_contrast: true
+  target_dpi: 300
+
+ocr:
+  language: eng
+  psm: 3
+  oem: 3
+  min_confidence: 0.0
+
+layout:
+  use_model: false
+  model_name: microsoft/layoutlmv3-base
+  confidence_threshold: 0.5
+  fallback_to_rules: true
+
+extraction:
+  confidence_threshold: 0.3
+  spatial_tolerance: 50.0
+  key_value_max_distance: 200.0
+
+validation:
+  check_totals: true
+  check_dates: true
+  check_required_fields: true
+  date_formats:
+    - "%m/%d/%Y"
+    - "%d/%m/%Y"
+    - "%Y-%m-%d"
+    - "%B %d, %Y"
+    - "%b %d, %Y"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  max_file_size_mb: 50
+  allowed_extensions:
+    - .pdf
+    - .png
+    - .jpg
+    - .jpeg
+    - .tiff
+    - .tif
+
+batch:
+  max_concurrency: 4
+  output_format: json

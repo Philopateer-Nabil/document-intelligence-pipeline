@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./config.yaml:/app/config.yaml:ro
+    environment:
+      - DOC_INTEL_API__HOST=0.0.0.0
+      - DOC_INTEL_API__PORT=8000
+    restart: unless-stopped
